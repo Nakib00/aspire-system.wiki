@@ -2,31 +2,8 @@
 
 This page defines the coding standards for the ASPIRE frontend. Every team member should follow these rules so that the codebase stays consistent, readable, and easy to review.
 
----
 
-## 1. Project Structure
-
-Group files by feature, not by file type. Keep each role's screens in their own folder.
-
-```
-src/
-├── components/        Reusable UI pieces (Button, Table, Modal)
-├── pages/             Full screens, grouped by role
-│   ├── superAdmin/
-│   ├── centerAdmin/
-│   ├── teacher/
-│   ├── parent/
-│   └── student/
-├── hooks/             Custom hooks (useAuth, useAttendance)
-├── services/          API calls
-├── context/           Global state providers
-├── utils/             Helper functions
-└── App.jsx
-```
-
----
-
-## 2. Naming Conventions
+## 1. Naming Conventions
 
 | Item | Convention | Example |
 |---|---|---|
@@ -42,7 +19,7 @@ Component names must describe what the component shows, not how it is built. Use
 
 ---
 
-## 3. Components
+## 2. Components
 
 Use functional components with hooks only. Class components are not allowed.
 
@@ -68,7 +45,7 @@ Rules:
 
 ---
 
-## 4. Props
+## 3. Props
 
 - Destructure props in the function signature.
 - Define the expected props clearly. Use PropTypes or TypeScript types if the team uses them.
@@ -86,7 +63,7 @@ export default GradeBadge;
 
 ---
 
-## 5. State Management
+## 4. State Management
 
 - Keep state as close as possible to where it is used.
 - Use `useState` for local UI state such as form inputs and toggles.
@@ -107,7 +84,7 @@ export default FeeSummary;
 
 ---
 
-## 6. Hooks
+## 5. Hooks
 
 - Hooks must be called at the top level of a component or another hook, never inside conditions or loops.
 - Every `useEffect` that fetches data must handle cleanup or cancellation.
@@ -143,7 +120,7 @@ export function useAttendance(studentId) {
 
 ---
 
-## 7. Rendering Rules
+## 6. Rendering Rules
 
 - Always provide a `key` when rendering lists. Use a stable ID, not the array index.
 - Handle loading and error states explicitly.
@@ -177,7 +154,7 @@ export default StudentList;
 
 ---
 
-## 8. Services and API Calls
+## 7. Services and API Calls
 
 - All API calls go through the `services/` folder. Components must not call `fetch` or `axios` directly.
 - Every service function returns data or throws an error. It never returns `undefined` silently.
@@ -199,7 +176,7 @@ export async function getStudents(centerId) {
 
 ---
 
-## 9. Role-Based Access
+## 8. Role-Based Access
 
 - Check the user's role in one place, such as a route guard component.
 - Never rely only on hiding a button. Also protect the route and the API.
@@ -218,7 +195,7 @@ export default RequireRole;
 
 ---
 
-## 10. Styling
+## 9. Styling
 
 - Use one approach across the project (CSS Modules or a single global CSS file). Do not mix inline styles with many different methods.
 - Avoid inline styles except for dynamic values.
@@ -226,7 +203,7 @@ export default RequireRole;
 
 ---
 
-## 11. Formatting
+## 10. Formatting
 
 - Indentation: 2 spaces.
 - Use double quotes for JSX attributes and single or double quotes consistently for JavaScript (choose one per project and keep it).
@@ -237,7 +214,7 @@ export default RequireRole;
 
 ---
 
-## 12. Imports
+## 11. Imports
 
 Order imports in this sequence, with a blank line between groups:
 
