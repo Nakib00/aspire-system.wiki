@@ -1,1 +1,0 @@
-[Coding Standard](resources/documents/coding-standards.md)
