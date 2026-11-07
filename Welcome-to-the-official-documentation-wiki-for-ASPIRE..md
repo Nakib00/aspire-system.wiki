@@ -1,4 +1,4 @@
-## ## 👥 Team & Project Overview
+## 👥 Team & Project Overview
 
 * **Project Name:** ASPIRE (After-School Program Integrated Resource & Education System)
 * **Team Members:**
