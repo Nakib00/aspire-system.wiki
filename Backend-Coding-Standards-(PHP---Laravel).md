@@ -3,44 +3,7 @@
 This page defines the coding standards for the ASPIRE backend. Every team member should follow these rules so that the codebase stays consistent, secure, and easy to review.
 
 ---
-
-## 1. Project Structure
-
-Laravel already provides a default layout. Keep the team's additions inside it and group role-specific code by module.
-
-```
-app/
-├── Http/
-│   ├── Controllers/
-│   │   ├── SuperAdmin/        Nakib
-│   │   ├── CenterAdmin/       Joy
-│   │   ├── Teacher/           Ataur
-│   │   ├── Parent/            Farhana
-│   │   └── Student/           Azmann
-│   ├── Middleware/            Role checks, custom guards
-│   ├── Requests/              Form Request validation classes
-│   └── Resources/             API response transformers
-├── Models/                    Eloquent models
-├── Services/                  Business logic
-├── Policies/                  Authorization rules
-└── Providers/
-config/
-database/
-├── migrations/
-├── seeders/
-└── factories/
-routes/
-├── web.php
-└── api.php
-resources/views/               Blade templates (grouped by role)
-tests/
-├── Unit/
-└── Feature/
-```
-
----
-
-## 2. Naming Conventions
+## 1. Naming Conventions
 
 | Item | Convention | Example |
 |---|---|---|
@@ -59,7 +22,7 @@ Names must describe the purpose, not the implementation. Use `markAttendance()`,
 
 ---
 
-## 3. Controllers
+## 2. Controllers
 
 Controllers receive a request, call a service, and return a response. They must stay thin.
 
@@ -98,7 +61,7 @@ Rules:
 
 ---
 
-## 4. Models
+## 3. Models
 
 - Use Eloquent models for all database access. Avoid raw SQL unless it is necessary for performance, and document it when used.
 - Define `$fillable` for every model. Never use `$guarded = []`.
@@ -136,7 +99,7 @@ class FeeInvoice extends Model
 
 ---
 
-## 5. Services
+## 4. Services
 
 - Put business logic in `app/Services`. One service per domain, such as `AttendanceService` or `FeeService`.
 - Services must not return HTML or depend on the request object. Pass plain data instead.
@@ -174,7 +137,7 @@ class AttendanceService
 
 ---
 
-## 6. Validation
+## 5. Validation
 
 - Never validate input inside a controller. Use Form Request classes.
 - Validate every field that comes from the user, including route parameters and file uploads.
@@ -214,7 +177,7 @@ class StoreAttendanceRequest extends FormRequest
 
 ---
 
-## 7. Routing
+## 6. Routing
 
 - Put web routes in `routes/web.php` and API routes in `routes/api.php`.
 - Group routes by role using middleware and route prefixes.
@@ -234,7 +197,7 @@ Route::middleware(['auth', 'role:teacher'])
 
 ---
 
-## 8. Authorization and Security
+## 7. Authorization and Security
 
 - Check the user's role with middleware, and check ownership with Policies. Example: a parent may view only their own child's records.
 - Never trust hidden fields or client-side checks alone. Always verify on the server.
@@ -262,7 +225,7 @@ class StudentPolicy
 
 ---
 
-## 9. Error Handling and Responses
+## 8. Error Handling and Responses
 
 - Do not expose stack traces or database errors to users. Show a friendly message.
 - Log unexpected errors with `Log::error()`, including useful context.
@@ -280,7 +243,7 @@ class StudentPolicy
 
 ---
 
-## 10. Database and Migrations
+## 9. Database and Migrations
 
 - Every schema change must be a migration. Never edit the database manually.
 - Never edit a migration that has already been merged. Create a new migration instead.
@@ -300,7 +263,7 @@ Schema::create('fee_invoices', function (Blueprint $table) {
 
 ---
 
-## 11. Formatting
+## 10. Formatting
 
 - Follow PSR-12 coding style.
 - Indentation: 4 spaces.
@@ -312,7 +275,7 @@ Schema::create('fee_invoices', function (Blueprint $table) {
 
 ---
 
-## 12. Imports and Namespaces
+## 11. Imports and Namespaces
 
 - Import classes with `use` statements at the top of the file. Do not use fully qualified names inline.
 - Sort imports alphabetically.
@@ -331,7 +294,7 @@ use Illuminate\Http\Request;
 
 ---
 
-## 13. Testing
+## 12. Testing
 
 - Every service must have unit tests in `tests/Unit`.
 - Every route must have at least one feature test in `tests/Feature`.
