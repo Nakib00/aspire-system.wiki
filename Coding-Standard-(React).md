@@ -257,12 +257,3 @@ import { loginUser } from "../services/authService";
 
 import "./Login.css";
 ```
-
----
-
-## 13. Git and Pull Request Rules
-
-- Work on a feature branch, for example `feature/teacher-attendance`. Never push directly to `main`.
-- Write commit messages in the form `type(scope): short description`, for example `feat(teacher): add attendance form`.
-- Each pull request must be reviewed by at least one other team member before merging.
-- Keep pull requests small and focused on one task.
