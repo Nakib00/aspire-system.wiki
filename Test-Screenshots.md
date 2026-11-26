@@ -7,7 +7,7 @@ Raw files: `wiki/Testing-Results/`.
 
 ### Frontend (Vitest): 8 of 8 passed
 
-![Vitest output](Testing-Results/screenshots/terminal-frontend-vitest.png)
+![Vitest output](https://github.com/Nakib00/aspire-system/blob/main/wiki/Testing-Results/screenshots/terminal-frontend-vitest.png)
 
 ### Backend (PHPUnit): 15 of 15 passed, 103 assertions
 
