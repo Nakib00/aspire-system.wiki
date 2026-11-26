@@ -6,13 +6,13 @@
 |-------|------|--------|
 | Backend API and units | PHPUnit 12 | **35 tests, 354 assertions, all passing** |
 | Frontend | Vitest 5 + React Testing Library | **8 tests (3 Login, 5 Super Admin), all passing**; Login 100% lines, Super Admin 56.8% lines |
-| Static analysis | SonarQube Community Build | project `aspire-super-admin-login`; see [Testing Results](Testing-Results/Test-Results) |
+| Static analysis | SonarQube Community Build | project `aspire-super-admin-login`; see [Testing Results](Test-Results) |
 | Continuous integration | GitHub Actions | workflow exists but is **not active**: it lives in `backend/.github/` and GitHub only reads the root `.github/workflows/` |
 | Coverage report | frontend only (v8) | PHP coverage needs Xdebug or PCOV; see below |
 
 How to write the tests, and a walkthrough of the Login and Super Admin test code, is in
 [Writing Test Cases](Writing-Test-Cases). The latest run, screenshots and Sonar output are in
-[Testing Results](Testing-Results/Test-Results).
+[Testing Results](Test-Results).
 
 We prefer to be explicit about this: the tests are good at proving **permissions and workflows**; the
 remaining gaps are wider frontend coverage and a measured coverage percentage.
